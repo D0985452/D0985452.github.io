@@ -1,0 +1,274 @@
+:root {
+    --bg-color: #f4f6f8;
+    --text-color: #333;
+    --board-bg: #E2C073;
+    --line-color: #4a3018;
+    --primary: #4a90e2;
+    --hover-primary: #357abd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2rem;
+    color: #222;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.status {
+    font-size: 1.1rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.player-indicator {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.player-indicator.black-turn {
+    background-color: #333;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.player-indicator.white-turn {
+    background-color: #f0f0f0;
+    color: #333;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--hover-primary);
+}
+
+/* Board Styling */
+.board-container {
+    display: flex;
+    justify-content: center;
+    background-color: #C39252; /* Outer trim Color */
+    padding: 15px;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.board {
+    display: grid;
+    /* 15x15 standard size */
+    grid-template-columns: repeat(15, 30px);
+    grid-template-rows: repeat(15, 30px);
+    background-color: var(--board-bg);
+}
+
+.cell {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+/* Draw grid lines via pseudo-elements */
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--line-color);
+    z-index: 1;
+}
+
+.cell::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: var(--line-color);
+    z-index: 1;
+}
+
+/* Fix board edges */
+.cell.top-edge::after { top: 50%; }
+.cell.bottom-edge::after { bottom: 50%; }
+.cell.left-edge::before { left: 50%; }
+.cell.right-edge::before { right: 50%; }
+
+/* Hover indicator */
+.cell.hover-black:hover::before,
+.cell.hover-black:hover::after,
+.cell.hover-white:hover::before,
+.cell.hover-white:hover::after {
+    opacity: 0.8;
+}
+
+.cell:hover .preview-piece {
+    opacity: 0.5;
+}
+
+/* Pieces */
+.piece {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+}
+
+.piece.black {
+    background: radial-gradient(circle at 30% 30%, #555, #0a0a0a);
+}
+
+.piece.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #d4d4d4);
+}
+
+.preview-piece {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.1s;
+    pointer-events: none;
+}
+
+.hover-black .preview-piece { background-color: rgba(0, 0, 0, 0.4); }
+.hover-white .preview-piece { background-color: rgba(255, 255, 255, 0.6); }
+
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: popIn 0.3s ease-out forwards;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.btn-large {
+    padding: 12px 24px;
+    font-size: 1.1rem;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .board {
+        grid-template-columns: repeat(15, 22px);
+        grid-template-rows: repeat(15, 22px);
+    }
+    
+    .cell {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .piece, .preview-piece {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

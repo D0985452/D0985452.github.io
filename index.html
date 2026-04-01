@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校園美食推薦平台 Campus Bites</title>
+    <!-- Google Fonts: Inter and Noto Sans TC for English & Chinese -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">🍽️ 校園美食指南</h1>
+            <nav class="nav-links">
+                <a href="#" class="active">首頁</a>
+                <a href="#">我的收藏</a>
+                <a href="#">登入</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero & Search Section -->
+        <section class="hero-section">
+            <h2 class="hero-title">今天想吃點什麼？</h2>
+            <p class="hero-subtitle">為學生與訪客打造的專屬美食地圖</p>
+            
+            <div class="search-container">
+                <div class="search-bar-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="搜尋餐廳、食物名稱...">
+                    <button class="btn-primary" id="searchBtn">搜尋</button>
+                </div>
+                
+                <!-- Budget Filter Section -->
+                <div class="filter-section">
+                    <h3 class="filter-label">預算區間篩選</h3>
+                    <div class="filter-options" id="budgetFilters">
+                        <button class="filter-btn active" data-budget="all">全部</button>
+                        <button class="filter-btn" data-budget="cheap">💰 百元平價小吃 (學生最愛)</button>
+                        <button class="filter-btn" data-budget="expensive">✨ 精緻餐廳 (聚餐/觀光客)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Restaurant List Section -->
+        <section class="restaurant-section">
+            <div class="section-header">
+                <h3 class="section-title">推薦餐廳</h3>
+                <span class="results-count" id="resultsCount">載入中...</span>
+            </div>
+            
+            <div class="restaurant-grid" id="restaurantGrid">
+                <!-- Cards will be injected by JavaScript -->
+            </div>
+            
+            <!-- Empty State (Hidden by default) -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h3>找不到符合條件的餐廳</h3>
+                <p>請嘗試調整預算篩選或搜尋關鍵字</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Campus Bites. 專為校園生活打造的心力之作。</p>
+    </footer>
+</body>
+</html>
